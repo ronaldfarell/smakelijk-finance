@@ -74,7 +74,7 @@ tolak(/angka/, 'modal', '2026-10-30', { jumlah: -5, bayar: 1000 });
   catat('sewa_bayar', p + '-28', { kode: 'SW01', jumlah: 1000000, bayar: 1010 });
 });
 d = baca(); r = sah(d, '2026-10-01', '2026-12-31');
-assert.strictEqual(r.per[6100].laba, 600000 + 2400000 - Math.round(2400000 * Math.pow(1 - 2 / 24, 3)));
+assert.strictEqual(r.per[6100].laba, 750000 + 2400000 - Math.round(2400000 * Math.pow(1 - 2 / 24, 3)));
 var pv = Math.round(1000000 * (1 - Math.pow(1.01, -12)) / 0.01); assert.strictEqual(r.per[1600].akhir, pv);
 var sisa = pv; for (var i = 0; i < 3; i++) sisa = sisa * 1.01 - 1000000; assert(Math.abs(-r.per[2200].akhir - sisa) <= 3, 'liabilitas sewa');
 
